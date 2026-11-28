@@ -225,3 +225,72 @@ button {
   cursor: pointer;
   font-weight: 500;
 }
+
+.product-row{
+  display: flex;
+  padding: 20px;
+  border-radius: var(--radius-big);
+  gap: 24px;
+  align-items: center;
+  background-color: var(--white);
+}
+
+.product-row__image{
+  border-radius: var(--radius-normal);
+  width: 160px;
+  height: 128px;
+  object-fit: contain;
+}
+
+.product-row__info{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.product-row__title{
+  font-size: var(--font-size-naming);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.product-row__specs{
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-params);
+  color: var(--text-secondary);
+  gap: 2px;
+}
+
+.product-row__stock{
+  color: var(--green);
+  font-size: var(--font-size-params);
+  font-weight: 500;
+}
+
+.product-row__stock::before {
+  content: "✓";
+  margin-right: 8px;
+  color: var(--green);
+}
+
+.product-row__buy{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+  width: 168px;
+  flex-shrink: 0;
+}
+
+.product-row__price{
+  font-weight: 700;
+  font-size: var(--font-size-desktopprice);
+}
+
+.product-row__button{
+  align-self: stretch;
+}
