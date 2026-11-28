@@ -294,3 +294,62 @@ button {
 .product-row__button{
   align-self: stretch;
 }
+
+.cart-row{
+  display: flex;
+  padding: 20px;
+  border-radius: var(--radius-big);
+  gap: 24px;
+  align-items: center;
+  background-color: var(--white);
+}
+
+.cart-row__image{
+  border-radius: var(--radius-normal);
+  width: 96px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.cart-row__title{
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.cart-row__info{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.cart-row__remove{
+  align-self: start;
+  border: none;
+  color: var(--text-tertiary);
+  background-color: transparent;
+  padding: 0;
+  font-size: var(--font-size-params);
+}
+.cart-row__remove::before{
+  margin-right: 7px;
+  display: inline-flex;
+  content: "";
+  width: 12px;
+  height: 13px;
+  background-color: currentColor;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 13'%3E%3Cpath d='M1 3h10M4.5 3V1.5h3V3M2.5 3l.6 8.5h5.8L9.5 3' fill='none' stroke='%238A9099' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.cart-row__unit-price{
+  color: var(--text-secondary);
+  font-size: var(--font-size-params);
+}
+
+.cart-row__total{
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  width: 110px;
+  flex-shrink: 0;
+  text-align: end;
+}
