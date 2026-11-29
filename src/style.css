@@ -59,6 +59,7 @@
   --font-size-params: 13px;
   --font-size-smallbody: 14px;
   --font-size-body: 15px;
+  --font-size-bigbody: 16px;
   --font-size-naming: 17px;
   --font-size-h2: 18px;
   --font-size-desktopprice: 24px;
@@ -352,4 +353,60 @@ button {
   width: 110px;
   flex-shrink: 0;
   text-align: end;
+}
+
+.order{
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 16px;
+  border-radius: var(--radius-big);
+}
+
+.order__title{
+  font-size: var(--font-size-h2);
+}
+
+.order__line{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.order__count{
+  color: var(--text-secondary);
+  font-size: var(--font-size-body);
+}
+
+.order__count-value{
+  color: var(--text-primary);
+  font-size: var(--font-size-body);
+  font-weight: 500;
+}
+
+.order__count-value--promo{
+  color: var(--green);
+}
+
+.order__count-total{
+  color: var(--text-primary);
+  font-size: var(--font-size-bigbody);
+  font-weight: 500;
+}
+
+.order__total-price{
+  font-weight: 700;
+  font-size: var(--font-size-desktopprice);
+}
+
+.order__promo{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.order__promo-input{
+  flex-grow: 1;
+  min-width: 0;
 }
