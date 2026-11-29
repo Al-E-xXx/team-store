@@ -80,6 +80,10 @@ body {
   color: var(--text-primary);
 }
 
+legend{
+  padding: 0;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -92,6 +96,13 @@ button, input {
 img {
   max-width: 100%;
   display: block;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
 }
 
 .field{
@@ -447,4 +458,65 @@ button {
 .order__promo-input{
   flex-grow: 1;
   min-width: 0;
+}
+
+.filters{
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-big);
+  overflow: hidden;
+}
+
+.filters__body{
+  padding: 20px;
+  gap: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.filters__group{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filters__label{
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-size: var(--font-size-body);
+}
+
+.filters__range{
+  display: flex;
+  gap: 8px;
+}
+
+.filters__range-input{
+  min-width: 0;
+  flex-grow: 1;
+}
+
+.filters__result{
+  display: flex;
+  flex-direction: column;
+  background-color: var(--light-blue);
+  padding:14px 20px;
+  gap: 4px;
+
+}
+
+.filters__reset{
+  padding: 0;
+  border: 0;
+  color: var(--blue);
+  width: max-content;
+  background: transparent;
+  font-weight: 500;
+  font-size: var(--font-size-smallbody);
+}
+
+.filters__found{
+  font-weight: 600;
+  font-size: var(--font-size-body);
 }
