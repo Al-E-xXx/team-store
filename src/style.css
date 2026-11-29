@@ -533,6 +533,8 @@ button {
   align-items: center;
   gap: 24px;
   flex-grow: 1;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .header__logo {
@@ -622,4 +624,64 @@ button {
 
 .header__label{
   font-size: var(--font-size-params);
+}
+
+.page{
+  display: flex;
+  padding:24px 40px 40px;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.page__crumbs{
+  font-size: var(--font-size-params);
+  color: var(--text-tertiary);
+}
+
+.page__head{
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.page__title{
+  font-size:var(--font-size-h1);
+}
+
+.page__count{
+  font-size: var(--font-size-body);
+  color: var(--text-tertiary);
+}
+
+.layout{
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.layout__side{
+  width: 272px;
+  flex-shrink: 0;
+}
+
+.layout__main{
+  display: flex;
+  flex-grow: 1;
+  min-width: 0;
+  gap: 12px;
+  flex-direction: column;
+}
+
+.layout__toolbar{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.layout__active-filters{
+  font-size: var(--font-size-smallbody);
+  color: var(--text-secondary);
 }
