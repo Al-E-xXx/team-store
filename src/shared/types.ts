@@ -24,5 +24,15 @@ export interface CartItem {
   quantity: number;
 }
 
+export interface CategoryCount {
+  category: string;
+  count: number;
+}
+
+export interface PriceRange {
+  min: number;
+  max: number;
+}
+
 // Имя маршрута, которое возвращает parseRoute; '404' — любой неизвестный адрес.
 export type RouteName = 'about' | 'catalog' | 'cart' | '404';
