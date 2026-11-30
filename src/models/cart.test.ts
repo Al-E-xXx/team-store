@@ -8,8 +8,26 @@ import {
   setQuantity,
 } from './cart';
 
-const cpu: Product = { id: 'cpu-1', name: 'Ryzen 5 7600', category: 'CPU', price: 20000 };
-const mobo: Product = { id: 'mb-1', name: 'Prime B760M', category: 'Motherboard', price: 12000 };
+const cpu: Product = {
+  id: 'cpu-1',
+  name: 'Ryzen 5 7600',
+  category: 'CPU',
+  price: 20000,
+  image: '',
+  description: '',
+  specs: [],
+  inStock: true,
+};
+const mobo: Product = {
+  id: 'mb-1',
+  name: 'Prime B760M',
+  category: 'Motherboard',
+  price: 12000,
+  image: '',
+  description: '',
+  specs: [],
+  inStock: true,
+};
 
 const item = (product: Product, quantity: number): CartItem => ({ product, quantity });
 

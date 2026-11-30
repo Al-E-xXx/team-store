@@ -1,10 +1,22 @@
-// Общие типы проекта. Product дополнится полями в задаче #8 (данные товаров).
+// Общие типы проекта.
 
 export interface Product {
   id: string;
   name: string;
   category: string;
   price: number; // целые условные единицы, см. ARCHITECTURE.md «Деньги»
+  image: string;
+  description: string;
+  specs: string[];
+  inStock: boolean;
+}
+
+export interface PhotoCredit {
+  productId: string;
+  author: string;
+  license: string;
+  licenseUrl: string;
+  source: string;
 }
 
 export interface CartItem {

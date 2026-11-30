@@ -1,0 +1,88 @@
+import type { PhotoCredit } from '../shared/types';
+
+export const photoCredits: PhotoCredit[] = [
+  {
+    productId: 'ryzen-5-7600',
+    author: 'Smial',
+    license: 'FAL',
+    licenseUrl: 'http://artlibre.org/licence/lal/en',
+    source: 'https://commons.wikimedia.org/wiki/File:AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg',
+  },
+  {
+    productId: 'core-i5-14400f',
+    author: '4300streetcar',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Intel_Core_i5_13600K.jpg',
+  },
+  {
+    productId: 'rtx-4060',
+    author: 'Qurren',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg',
+  },
+  {
+    productId: 'rx-7700-xt',
+    author: 'Chi Ho Chan from Hong Kong',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Asus_AMD_RX_6600_XT_GPU._With_dual_fan._(52000339764).jpg',
+  },
+  {
+    productId: 'fury-beast-32',
+    author: 'Smial',
+    license: 'FAL',
+    licenseUrl: 'http://artlibre.org/licence/lal/en',
+    source: 'https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_IMGP6304_smial_wp.jpg',
+  },
+  {
+    productId: 'vengeance-16',
+    author: 'Jacek Halicki',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:2023_Pami%C4%99ci_Corsair_Vengeance_RGB.jpg',
+  },
+  {
+    productId: '990-evo-plus',
+    author: 'Raimond Spekking',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:SSD_Samsung_990_EVO_Plus_2TB,_Model_MZ-V9S2T0-2800.jpg',
+  },
+  {
+    productId: 'sn580',
+    author: '4300streetcar',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Western_Digital_SN850X_NVME_solid_state_drive_8TB_front_side.jpg',
+  },
+  {
+    productId: 'b650-tomahawk',
+    author: 'Oligopolism',
+    license: 'CC0',
+    licenseUrl: 'http://creativecommons.org/publicdomain/zero/1.0/deed.en',
+    source: 'https://commons.wikimedia.org/wiki/File:ASUS_Prime_X570-P.jpg',
+  },
+  {
+    productId: 'prime-b760m',
+    author: 'Solomon203',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:ASUS_PRIME_Z390-A_20190601.jpg',
+  },
+  {
+    productId: 'pure-power-750',
+    author: 'PantheraLeo1359531',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Be_quiet!_Straight_Power_12_1200W_20240405_HOF1650-HDR_RAW-Export_000105.png',
+  },
+  {
+    productId: 'rm650',
+    author: 'Project Kei',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Full_modular_ATX_power_supply_unit.jpg',
+  },
+];
