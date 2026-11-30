@@ -2,7 +2,12 @@ import { el } from '../../../shared/dom';
 import { formatPrice } from '../../../shared/format';
 import type { Product } from '../../../shared/types';
 
-export function productRowView(product: Product): HTMLElement {
+export function productRowView(product: Product, onBuy?: (product: Product) => void): HTMLElement {
+  const buyButton = el('button', { class: 'button button--primary product-row__button', type: 'button' }, 'Купить');
+  if (onBuy) {
+    buyButton.onclick = () => onBuy(product);
+  }
+
   return el('article', { class: 'product-row' },
     el('img', { class: 'product-row__image', src: product.image, alt: product.name }),
     el('div', { class: 'product-row__info' },
@@ -14,7 +19,7 @@ export function productRowView(product: Product): HTMLElement {
     ),
     el('div', { class: 'product-row__buy' },
       el('p', { class: 'product-row__price' }, formatPrice(product.price)),
-      el('button', { class: 'button button--primary product-row__button', type: 'button' }, 'Купить'),
+      buyButton,
     ),
   );
 }

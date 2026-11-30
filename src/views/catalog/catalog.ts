@@ -12,7 +12,11 @@ export interface CatalogData {
   priceRange: PriceRange;
 }
 
-export function catalogView(data: CatalogData): HTMLElement {
+export interface CatalogActions {
+  onBuy: (product: Product) => void;
+}
+
+export function catalogView(data: CatalogData, actions?: CatalogActions): HTMLElement {
   const selected = data.selectedCategories;
 
   return el('section', { class: 'page' },
@@ -40,7 +44,7 @@ export function catalogView(data: CatalogData): HTMLElement {
             el('button', { class: 'sort__toggle', type: 'button' }, 'Сначала дешевле'),
           ),
         ),
-        ...data.products.map(productRowView),
+        ...data.products.map((product) => productRowView(product, actions?.onBuy)),
       ),
     ),
   );
