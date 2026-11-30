@@ -666,6 +666,10 @@ button {
   flex-shrink: 0;
 }
 
+.layout__side--wide{
+  width: 352px;
+}
+
 .layout__main{
   display: flex;
   flex-grow: 1;
@@ -684,4 +688,61 @@ button {
 .layout__active-filters{
   font-size: var(--font-size-smallbody);
   color: var(--text-secondary);
+}
+
+
+.order__line--total{
+  padding-top: 16px;
+  border-top: 1px solid var(--light-gray);
+}
+
+.order__promo-box{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order__promo-label{
+  font-size: var(--font-size-params);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.order__promo-message{
+  font-size: var(--font-size-params);
+  color: var(--green);
+}
+
+.empty{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 24px;
+  border-radius: var(--radius-big);
+  background-color: var(--bg-card);
+}
+
+.empty__text{
+  font-size: var(--font-size-bigbody);
+  color: var(--text-secondary);
+}
+
+.empty__link{
+  text-decoration: none;
+}
+
+.filters{
+  position: static;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+
+.filters__head,
+.filters__show,
+.filters-toggle{
+  display: none;
 }
