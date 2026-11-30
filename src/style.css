@@ -714,6 +714,25 @@ button {
   color: var(--green);
 }
 
+.empty{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 24px;
+  border-radius: var(--radius-big);
+  background-color: var(--bg-card);
+}
+
+.empty__text{
+  font-size: var(--font-size-bigbody);
+  color: var(--text-secondary);
+}
+
+.empty__link{
+  text-decoration: none;
+}
+
 .filters{
   position: static;
   inset: auto;

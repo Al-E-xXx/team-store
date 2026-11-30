@@ -4,10 +4,12 @@
 import './style.css';
 
 import { startRouter } from './controllers/router';
-import { demoCartRows, demoCategories, demoOrder, demoProducts } from './data/demo';
+import { products } from './data/products';
+import { countByCategory, getPriceRange, sortByPrice } from './models/products';
 import { el } from './shared/dom';
 import { Store } from './shared/store';
 import type { CartItem } from './shared/types';
+import type { CartRowData } from './views/components/cart-row/cart-row';
 import { aboutView } from './views/about/about';
 import { cartView } from './views/cart/cart';
 import { catalogView } from './views/catalog/catalog';
@@ -27,9 +29,23 @@ const renderHeader = (): void => {
 cartStore.subscribe(renderHeader);
 renderHeader();
 
+const toCartRow = (item: CartItem): CartRowData => ({
+  name: item.product.name,
+  image: item.product.image,
+  unitPrice: item.product.price,
+  quantity: item.quantity,
+  total: item.product.price * item.quantity,
+});
+
 startRouter(page, {
   about: aboutView,
-  cart: () => cartView(demoCartRows, demoOrder),
-  catalog: () => catalogView(demoProducts, demoCategories),
+  cart: () => cartView(cartStore.getState().map(toCartRow)),
+  catalog: () => catalogView({
+    products: sortByPrice(products, 'asc'),
+    total: products.length,
+    categories: countByCategory(products),
+    selectedCategories: [],
+    priceRange: getPriceRange(products),
+  }),
   '404': notFoundView,
 });
