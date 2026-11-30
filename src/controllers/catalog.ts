@@ -3,7 +3,7 @@ import { parseRoute } from '../models/routes';
 import type { Store } from '../shared/store';
 import type { CatalogState, ProductFilters } from '../shared/types';
 import { RESULTS_ATTR, catalogResultsView, catalogView } from '../views/catalog/catalog';
-import type { CatalogData } from '../views/catalog/catalog';
+import type { CatalogActions, CatalogData } from '../views/catalog/catalog';
 import { foundLabel } from '../views/catalog/filters';
 
 export interface CatalogControllerOptions {
@@ -11,10 +11,11 @@ export interface CatalogControllerOptions {
   page: HTMLElement;
   store: Store<CatalogState>;
   getData: () => CatalogData;
+  actions: CatalogActions;
 }
 
 export function startCatalogController(options: CatalogControllerOptions): void {
-  const { root, page, store, getData } = options;
+  const { root, page, store, getData, actions } = options;
 
   const setFilters = (patch: Partial<ProductFilters>): void => {
     const state = store.getState();
@@ -28,7 +29,7 @@ export function startCatalogController(options: CatalogControllerOptions): void 
     const data = getData();
     const sortHadFocus = document.activeElement?.classList.contains('sort__toggle') ?? false;
 
-    current.replaceWith(catalogResultsView(data));
+    current.replaceWith(catalogResultsView(data, actions));
 
     const found = root.querySelector('.filters__found');
     const show = root.querySelector('.filters__show');
@@ -76,7 +77,7 @@ export function startCatalogController(options: CatalogControllerOptions): void 
       const search = root.querySelector<HTMLInputElement>('input[name="search"]');
       if (search) search.value = '';
 
-      if (parseRoute(window.location.hash) === 'catalog') page.replaceChildren(catalogView(getData()));
+      if (parseRoute(window.location.hash) === 'catalog') page.replaceChildren(catalogView(getData(), actions));
     }
   });
 }

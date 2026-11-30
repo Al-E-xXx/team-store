@@ -14,6 +14,10 @@ export interface CatalogData {
   priceRange: PriceRange;
 }
 
+export interface CatalogActions {
+  onBuy: (product: Product) => void;
+}
+
 export const RESULTS_ATTR = 'data-catalog-results';
 
 const SORT_LABELS: Record<SortDirection, string> = {
@@ -21,7 +25,7 @@ const SORT_LABELS: Record<SortDirection, string> = {
   desc: 'Сначала дороже',
 };
 
-export function catalogView(data: CatalogData): HTMLElement {
+export function catalogView(data: CatalogData, actions?: CatalogActions): HTMLElement {
   return el('section', { class: 'page' },
     el('p', { class: 'page__crumbs' }, 'Главная / Комплектующие для ПК'),
     el('div', { class: 'page__head' },
@@ -35,12 +39,12 @@ export function catalogView(data: CatalogData): HTMLElement {
         priceRange: data.priceRange,
         found: data.products.length,
       }),
-      catalogResultsView(data),
+      catalogResultsView(data, actions),
     ),
   );
 }
 
-export function catalogResultsView(data: CatalogData): HTMLElement {
+export function catalogResultsView(data: CatalogData, actions?: CatalogActions): HTMLElement {
   const { categories } = data.filters;
 
   return el('div', { class: 'layout__main', [RESULTS_ATTR]: '' },
@@ -58,7 +62,7 @@ export function catalogResultsView(data: CatalogData): HTMLElement {
       ),
     ),
     ...(data.products.length > 0
-      ? data.products.map(productRowView)
+      ? data.products.map((product) => productRowView(product, actions?.onBuy))
       : [el('div', { class: 'empty' },
           el('p', { class: 'empty__text' }, 'Ничего не найдено. Измените фильтры или запрос.'),
         )]),

@@ -3,6 +3,7 @@
 
 import './style.css';
 
+import { buyProduct, createCartPage } from './controllers/cart';
 import { startCatalogController } from './controllers/catalog';
 import { startRouter } from './controllers/router';
 import { products } from './data/products';
@@ -17,11 +18,9 @@ import {
 import { el } from './shared/dom';
 import { Store } from './shared/store';
 import type { CartItem, CatalogState } from './shared/types';
-import type { CartRowData } from './views/components/cart-row/cart-row';
 import { aboutView } from './views/about/about';
-import { cartView } from './views/cart/cart';
 import { catalogView } from './views/catalog/catalog';
-import type { CatalogData } from './views/catalog/catalog';
+import type { CatalogActions, CatalogData } from './views/catalog/catalog';
 import { headerView } from './views/layout/header';
 import { notFoundView } from './views/notfound/notfound';
 
@@ -31,6 +30,7 @@ const app = el('div', { id: 'app' }, header, page);
 document.body.append(app);
 
 const cartStore = new Store<CartItem[]>([]);
+const promoStore = new Store<string | null>(null);
 const catalogStore = new Store<CatalogState>({ filters: EMPTY_FILTERS, sort: 'asc' });
 
 const renderHeader = (): void => {
@@ -39,14 +39,6 @@ const renderHeader = (): void => {
 };
 cartStore.subscribe(renderHeader);
 renderHeader();
-
-const toCartRow = (item: CartItem): CartRowData => ({
-  name: item.product.name,
-  image: item.product.image,
-  unitPrice: item.product.price,
-  quantity: item.quantity,
-  total: item.product.price * item.quantity,
-});
 
 const getCatalogData = (): CatalogData => {
   const { filters, sort } = catalogStore.getState();
@@ -62,10 +54,14 @@ const getCatalogData = (): CatalogData => {
   };
 };
 
+const catalogActions: CatalogActions = {
+  onBuy: (product) => buyProduct(cartStore, product),
+};
+
 startRouter(page, {
   about: aboutView,
-  cart: () => cartView(cartStore.getState().map(toCartRow)),
-  catalog: () => catalogView(getCatalogData()),
+  cart: () => createCartPage(cartStore, promoStore),
+  catalog: () => catalogView(getCatalogData(), catalogActions),
   '404': notFoundView,
 });
 
@@ -74,4 +70,5 @@ startCatalogController({
   page,
   store: catalogStore,
   getData: getCatalogData,
+  actions: catalogActions,
 });
