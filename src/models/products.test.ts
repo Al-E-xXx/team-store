@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Product, ProductFilters } from '../shared/types';
-import { countByCategory, filterProducts, getPriceRange, sortByPrice } from './products';
+import {
+  countActiveFilters,
+  countByCategory,
+  filterProducts,
+  getPriceRange,
+  parsePrice,
+  sortByPrice,
+  toggleCategory,
+} from './products';
 
 const make = (id: string, category: string, price: number): Product => ({
   id,
@@ -48,6 +56,44 @@ describe('filterProducts', () => {
   it('применяет все условия одновременно', () => {
     const filters = { categories: ['Видеокарты'], priceFrom: 300, priceTo: null, query: 'gpu' };
     expect(ids(filterProducts(list, filters))).toEqual(['gpu-2']);
+  });
+});
+
+describe('parsePrice', () => {
+  it('превращает текст в число', () => {
+    expect(parsePrice('199')).toBe(199);
+    expect(parsePrice(' 49 ')).toBe(49);
+  });
+
+  it('пустое поле означает «без ограничения»', () => {
+    expect(parsePrice('')).toBeNull();
+    expect(parsePrice('   ')).toBeNull();
+  });
+
+  it('не число и отрицательное число не принимаются', () => {
+    expect(parsePrice('abc')).toBeNull();
+    expect(parsePrice('-5')).toBeNull();
+  });
+});
+
+describe('toggleCategory', () => {
+  it('добавляет отмеченную категорию', () => {
+    expect(toggleCategory(['Память'], 'Видеокарты', true)).toEqual(['Память', 'Видеокарты']);
+  });
+
+  it('убирает снятую категорию', () => {
+    expect(toggleCategory(['Память', 'Видеокарты'], 'Память', false)).toEqual(['Видеокарты']);
+  });
+
+  it('не добавляет категорию второй раз', () => {
+    expect(toggleCategory(['Память'], 'Память', true)).toEqual(['Память']);
+  });
+});
+
+describe('countActiveFilters', () => {
+  it('считает категории и заданные границы цены', () => {
+    expect(countActiveFilters(noFilters)).toBe(0);
+    expect(countActiveFilters({ ...noFilters, categories: ['Память'], priceTo: 300 })).toBe(2);
   });
 });
 

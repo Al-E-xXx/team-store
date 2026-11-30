@@ -41,5 +41,12 @@ export interface ProductFilters {
   query: string;
 }
 
+export type SortDirection = 'asc' | 'desc';
+
+export interface CatalogState {
+  filters: ProductFilters;
+  sort: SortDirection;
+}
+
 // Имя маршрута, которое возвращает parseRoute; '404' — любой неизвестный адрес.
 export type RouteName = 'about' | 'catalog' | 'cart' | '404';
