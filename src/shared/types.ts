@@ -34,5 +34,12 @@ export interface PriceRange {
   max: number;
 }
 
+export interface ProductFilters {
+  categories: string[];
+  priceFrom: number | null;
+  priceTo: number | null;
+  query: string;
+}
+
 // Имя маршрута, которое возвращает parseRoute; '404' — любой неизвестный адрес.
 export type RouteName = 'about' | 'catalog' | 'cart' | '404';
