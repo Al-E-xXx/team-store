@@ -4,6 +4,7 @@
 import './style.css';
 
 import { startRouter } from './controllers/router';
+import { demoCartRows, demoCategories, demoOrder, demoProducts } from './data/demo';
 import { el } from './shared/dom';
 import { Store } from './shared/store';
 import type { CartItem } from './shared/types';
@@ -28,7 +29,7 @@ renderHeader();
 
 startRouter(page, {
   about: aboutView,
-  cart: cartView,
-  catalog: catalogView,
+  cart: () => cartView(demoCartRows, demoOrder),
+  catalog: () => catalogView(demoProducts, demoCategories),
   '404': notFoundView,
 });
