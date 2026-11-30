@@ -1,18 +1,22 @@
 import { el } from '../../shared/dom';
 import { pluralize } from '../../shared/format';
-import type { CategoryCount, PriceRange } from '../../shared/types';
+import type { CategoryCount, PriceRange, ProductFilters } from '../../shared/types';
 
 export const FILTERS_ID = 'filters';
 
 export interface FiltersData {
   categories: CategoryCount[];
-  selectedCategories: string[];
+  filters: ProductFilters;
   priceRange: PriceRange;
   found: number;
 }
 
+export function foundLabel(found: number): string {
+  return `${found} ${pluralize(found, ['товар', 'товара', 'товаров'])}`;
+}
+
 export function filtersView(data: FiltersData): HTMLElement {
-  const found = `${data.found} ${pluralize(data.found, ['товар', 'товара', 'товаров'])}`;
+  const { filters } = data;
 
   return el('aside', { class: 'layout__side filters', id: FILTERS_ID, popover: '' },
     el('div', { class: 'filters__head' },
@@ -28,20 +32,24 @@ export function filtersView(data: FiltersData): HTMLElement {
     el('div', { class: 'filters__body' },
       el('fieldset', { class: 'filters__group' },
         el('legend', { class: 'filters__label' }, 'Категория'),
-        ...data.categories.map((item) => checkboxView(item, data.selectedCategories.includes(item.category))),
+        ...data.categories.map((item) => checkboxView(item, filters.categories.includes(item.category))),
       ),
       el('fieldset', { class: 'filters__group' },
         el('legend', { class: 'filters__label' }, 'Цена, $'),
         el('div', { class: 'filters__range' },
           el('input', {
             class: 'field filters__range-input',
+            name: 'priceFrom',
             inputmode: 'numeric',
+            value: filters.priceFrom === null ? '' : String(filters.priceFrom),
             placeholder: `от ${data.priceRange.min}`,
             'aria-label': 'Цена от',
           }),
           el('input', {
             class: 'field filters__range-input',
+            name: 'priceTo',
             inputmode: 'numeric',
+            value: filters.priceTo === null ? '' : String(filters.priceTo),
             placeholder: `до ${data.priceRange.max}`,
             'aria-label': 'Цена до',
           }),
@@ -49,14 +57,14 @@ export function filtersView(data: FiltersData): HTMLElement {
       ),
     ),
     el('div', { class: 'filters__result' },
-      el('p', { class: 'filters__found' }, `Найдено ${found}`),
+      el('p', { class: 'filters__found' }, `Найдено ${foundLabel(data.found)}`),
       el('button', { class: 'filters__reset', type: 'button' }, 'Сбросить фильтр'),
       el('button', {
         class: 'button button--primary filters__show',
         type: 'button',
         popovertarget: FILTERS_ID,
         popovertargetaction: 'hide',
-      }, `Показать ${found}`),
+      }, `Показать ${foundLabel(data.found)}`),
     ),
   );
 }
