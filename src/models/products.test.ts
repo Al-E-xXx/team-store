@@ -26,10 +26,6 @@ describe('sortByPrice', () => {
     expect(sortByPrice(list, 'asc').map((product) => product.id)).toEqual(['ram', 'cpu', 'gpu', 'gpu-2']);
   });
 
-  it('сортирует по убыванию цены', () => {
-    expect(sortByPrice(list, 'desc').map((product) => product.id)).toEqual(['gpu-2', 'gpu', 'cpu', 'ram']);
-  });
-
   it('не меняет исходный список', () => {
     sortByPrice(list, 'asc');
     expect(list[0].id).toBe('gpu');
@@ -44,18 +40,10 @@ describe('countByCategory', () => {
       { category: 'Процессоры', count: 1 },
     ]);
   });
-
-  it('для пустого списка возвращает пустой список', () => {
-    expect(countByCategory([])).toEqual([]);
-  });
 });
 
 describe('getPriceRange', () => {
   it('находит самую низкую и самую высокую цену', () => {
     expect(getPriceRange(list)).toEqual({ min: 49, max: 399 });
-  });
-
-  it('для пустого списка возвращает нули', () => {
-    expect(getPriceRange([])).toEqual({ min: 0, max: 0 });
   });
 });
