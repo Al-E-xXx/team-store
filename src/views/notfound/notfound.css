@@ -1,0 +1,36 @@
+/* Страница «не найдено» (задача #7). Только свои классы; токены — из style.css (:root). */
+
+.notfound{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+  padding: 48px 32px;
+  background: var(--bg-card);
+  border-radius: var(--radius-normal);
+}
+
+.notfound__code{
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue);
+}
+
+.notfound__body{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.notfound__message{
+  margin: 0;
+  font-size: var(--font-size-bigbody);
+  color: var(--text-secondary);
+}
+
+.notfound__back{
+  text-decoration: none;
+}
