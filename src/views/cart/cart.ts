@@ -1,7 +1,7 @@
 import { el } from '../../shared/dom';
 import { pluralize } from '../../shared/format';
 import { cartRowView } from '../components/cart-row/cart-row';
-import type { CartRowData } from '../components/cart-row/cart-row';
+import type { CartRowActions, CartRowData } from '../components/cart-row/cart-row';
 
 export interface OrderData {
   itemsCount: number;
@@ -9,9 +9,17 @@ export interface OrderData {
   total: string;
   discount?: string;
   promoMessage?: string;
+  promoError?: string;
+  promoApplied?: boolean; // поле и кнопка неактивны, промо уже в силе
+  promoDraft?: string; // что напечатано в поле (переживает перерисовку)
 }
 
-export function cartView(rows: CartRowData[], order?: OrderData): HTMLElement {
+export interface CartActions extends CartRowActions {
+  onApplyPromo: (code: string) => void;
+  onCancelPromo: () => void;
+}
+
+export function cartView(rows: CartRowData[], order?: OrderData, actions?: CartActions): HTMLElement {
   if (rows.length === 0) {
     return el('section', { class: 'page' },
       el('p', { class: 'page__crumbs' }, 'Главная / Корзина'),
@@ -34,13 +42,37 @@ export function cartView(rows: CartRowData[], order?: OrderData): HTMLElement {
       el('span', { class: 'page__count' }, `${count} ${pluralize(count, ['товар', 'товара', 'товаров'])}`),
     ),
     el('div', { class: 'layout' },
-      el('div', { class: 'layout__main' }, ...rows.map(cartRowView)),
-      ...(order ? [el('aside', { class: 'layout__side layout__side--wide' }, orderView(order))] : []),
+      el('div', { class: 'layout__main' }, ...rows.map((row) => cartRowView(row, actions))),
+      ...(order ? [el('aside', { class: 'layout__side layout__side--wide' }, orderView(order, actions))] : []),
     ),
   );
 }
 
-function orderView(order: OrderData): HTMLElement {
+function orderView(order: OrderData, actions?: CartActions): HTMLElement {
+  const promoInput = el('input', { class: 'field order__promo-input', id: 'promo', name: 'promo', placeholder: 'Введите промокод' });
+  const applyButton = el('button', { class: 'button button--tertiary', type: 'submit' }, 'Применить');
+  promoInput.value = order.promoDraft ?? '';
+  promoInput.disabled = order.promoApplied === true;
+  applyButton.disabled = order.promoApplied === true;
+
+  const promoForm = el('form', { class: 'order__promo' }, promoInput, applyButton);
+  promoForm.onsubmit = (event) => {
+    event.preventDefault();
+    if (actions) actions.onApplyPromo(promoInput.value);
+  };
+
+  const cancelButton = el('button', { class: 'order__promo-cancel', type: 'button' }, 'отменить');
+  if (actions) cancelButton.onclick = () => actions.onCancelPromo();
+
+  const message = order.promoMessage
+    ? el('p', { class: 'order__promo-message' },
+        order.promoMessage,
+        ...(order.promoApplied && actions ? [cancelButton] : []),
+      )
+    : order.promoError
+      ? el('p', { class: 'order__promo-message order__promo-message--error' }, order.promoError)
+      : null;
+
   return el('div', { class: 'order' },
     el('h2', { class: 'order__title' }, 'Ваш заказ'),
     el('div', { class: 'order__line' },
@@ -59,11 +91,8 @@ function orderView(order: OrderData): HTMLElement {
     ),
     el('div', { class: 'order__promo-box' },
       el('label', { class: 'order__promo-label', for: 'promo' }, 'Промокод'),
-      el('form', { class: 'order__promo' },
-        el('input', { class: 'field order__promo-input', id: 'promo', name: 'promo', placeholder: 'Введите промокод' }),
-        el('button', { class: 'button button--tertiary', type: 'submit' }, 'Применить'),
-      ),
-      ...(order.promoMessage ? [el('p', { class: 'order__promo-message' }, order.promoMessage)] : []),
+      promoForm,
+      ...(message ? [message] : []),
     ),
   );
 }

@@ -714,6 +714,28 @@ button {
   color: var(--green);
 }
 
+.order__promo-message--error{
+  color: var(--orange);
+}
+
+.order__promo-cancel{
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin-left: 8px;
+  font: inherit;
+  color: var(--blue);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Промо уже применён — поле и кнопка неактивны (:disabled и есть состояние). */
+.order__promo-input:disabled,
+.order__promo .button:disabled{
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .empty{
   display: flex;
   flex-direction: column;
