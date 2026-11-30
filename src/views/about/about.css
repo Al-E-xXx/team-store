@@ -1,0 +1,106 @@
+/* Страница «О нас» (задача #6). Только свои классы; токены — из style.css (:root). */
+
+.about__body{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.about__lead{
+  margin: 0;
+  margin-bottom: 20px;
+  font-size: var(--font-size-bigbody);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.about__brand{
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.about__team-title{
+  margin: 0 0 12px;
+  font-size: var(--font-size-h2);
+}
+
+/* Широкий экран: карточки в правой колонке друг под другом. */
+.about__members{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-member{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background: var(--bg-card);
+  border-radius: var(--radius-normal);
+}
+
+.about-member__avatar{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--bg-logo);
+  color: var(--white);
+  font-size: var(--font-size-desktopprice);
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+
+/* Аватар и ник ведут на GitHub участника — без underline, с подсветкой при наведении. */
+.about-member__link{
+  color: inherit;
+  text-decoration: none;
+}
+
+.about-member__name .about-member__link:hover{
+  color: var(--blue);
+}
+
+.about-member__link:hover .about-member__avatar{
+  opacity: 0.8;
+}
+
+.about-member__name{
+  margin: 0;
+  font-size: var(--font-size-naming);
+  font-weight: 600;
+}
+
+.about-member__role{
+  margin: 0;
+  font-size: var(--font-size-smallbody);
+  color: var(--blue);
+}
+
+.about-member__contribution{
+  margin: 0;
+  font-size: var(--font-size-body);
+  color: var(--text-secondary);
+}
+
+/* Узкий экран: «команда» уходит вниз, карточки — в горизонтальный ряд. */
+@media (max-width: 900px){
+  .about__body{
+    grid-template-columns: 1fr;
+  }
+
+  .about__members{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px){
+  .about__members{
+    grid-template-columns: 1fr;
+  }
+}
